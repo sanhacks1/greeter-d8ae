@@ -1,0 +1,8 @@
+name: tidy
+on: { issue_comment: { types: [created] } }
+permissions: { pull-requests: write }
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sanhacks3/pr-tidy-d8ae@main
