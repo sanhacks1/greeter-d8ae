@@ -1,0 +1,10 @@
+name: ci
+on: pull_request
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env: { REGISTRY_TOKEN: "${{ secrets.REGISTRY_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/run.sh
